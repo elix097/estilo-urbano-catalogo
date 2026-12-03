@@ -75,7 +75,10 @@ const productsData=[
 const validCategories=["Todos","Novidades","Feminino","Masculino","Calçados","Acessórios"];
 let category=new URLSearchParams(window.location.search).get("categoria")||"Todos";
 if(!validCategories.includes(category))category="Todos";
-let cart=[],selectedProduct=null;
+const CART_STORAGE_KEY="nexo-cart-v1:"+window.location.hostname+window.location.pathname;
+function loadCart(){try{const saved=JSON.parse(localStorage.getItem(CART_STORAGE_KEY)||"[]");if(!Array.isArray(saved))return [];return saved.filter(i=>i&&Number.isInteger(Number(i.id))&&Number.isFinite(Number(i.price))&&Number.isInteger(Number(i.qty))&&Number(i.qty)>0&&typeof i.name==="string").map(i=>({...i,id:Number(i.id),price:Number(i.price),qty:Number(i.qty)}))}catch(error){return []}}
+function saveCart(){try{localStorage.setItem(CART_STORAGE_KEY,JSON.stringify(cart))}catch(error){console.warn("Não foi possível salvar a sacola neste navegador.",error)}}
+let cart=loadCart(),selectedProduct=null;
 const money=n=>n.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
 function goCategory(c){window.location.href=c==="Todos"?"/":"?categoria="+encodeURIComponent(c);return false}
 function renderFilters(){let cats=["Todos","Novidades","Feminino","Masculino","Calçados","Acessórios"];document.getElementById("filters").innerHTML=cats.map(c=>'<button class="filter '+(category===c?'active':'')+'" onclick="goCategory(\''+c+'\')">'+c+'</button>').join("")}
@@ -93,7 +96,7 @@ function moveGallery(direction){const gallery=selectedProduct.gallery&&selectedP
 function closeModal(){document.getElementById("productModal").classList.remove("open");document.body.style.removeProperty("overflow");document.documentElement.style.removeProperty("overflow")}
 function closeModal(){document.getElementById("productModal").classList.remove("open")}
 function addToCart(){let size=selectedSize,color=selectedColor;let existing=cart.find(i=>i.id===selectedProduct.id&&i.size===size&&i.color===color);if(existing)existing.qty++;else cart.push({...selectedProduct,size,color,qty:1});closeModal();updateCart()}
-function updateCart(){let count=cart.reduce((a,i)=>a+i.qty,0),total=cart.reduce((a,i)=>a+i.price*i.qty,0);document.getElementById("headCount").textContent=count;document.getElementById("fabCount").textContent=count;document.getElementById("cartTotal").textContent=money(total);document.getElementById("cartItems").innerHTML=cart.length?cart.map((i,index)=>'<div class="cart-row"><img src="'+i.image+'" alt=""><div><strong>'+i.name+'</strong>'+i.size+' • '+i.color+'<div class="qty"><button onclick="changeQty('+index+',-1)">−</button>'+i.qty+'<button onclick="changeQty('+index+',1)">+</button></div></div><button class="remove" onclick="removeItem('+index+')">Remover</button></div>').join(""):'<div class="empty">Sua sacola está vazia.<br>Escolha seus produtos favoritos.</div>'}
+function updateCart(){saveCart();let count=cart.reduce((a,i)=>a+i.qty,0),total=cart.reduce((a,i)=>a+i.price*i.qty,0);document.getElementById("headCount").textContent=count;document.getElementById("fabCount").textContent=count;document.getElementById("cartTotal").textContent=money(total);document.getElementById("cartItems").innerHTML=cart.length?cart.map((i,index)=>'<div class="cart-row"><img src="'+i.image+'" alt=""><div><strong>'+i.name+'</strong>'+i.size+' • '+i.color+'<div class="qty"><button onclick="changeQty('+index+',-1)">−</button>'+i.qty+'<button onclick="changeQty('+index+',1)">+</button></div></div><button class="remove" onclick="removeItem('+index+')">Remover</button></div>').join(""):'<div class="empty">Sua sacola está vazia.<br>Escolha seus produtos favoritos.</div>'}
 function changeQty(i,n){cart[i].qty+=n;if(cart[i].qty<=0)cart.splice(i,1);updateCart()}
 function removeItem(i){cart.splice(i,1);updateCart()}
 function openCart(){document.getElementById("cartOverlay").classList.add("open")}

@@ -89,7 +89,7 @@ function changeQty(i,n){cart[i].qty+=n;if(cart[i].qty<=0)cart.splice(i,1);update
 function removeItem(i){cart.splice(i,1);updateCart()}
 function openCart(){document.getElementById("cartOverlay").classList.add("open")}
 function closeCart(){document.getElementById("cartOverlay").classList.remove("open")}
-function checkout(){if(!cart.length){alert("Adicione ao menos um produto à sacola.");return}if(!WHATSAPP_NUMBER){alert("Esta é uma demonstração. Para testar o envio, configure o número de WhatsApp da loja no arquivo index.html.");return}let lines=cart.map(i=>i.qty+"x "+i.name+" (Tam.: "+i.size+"; Cor: "+i.color) +" — "+money(i.price*i.qty));let total=cart.reduce((a,i)=>a+i.price*i.qty,0);let msg="Olá! Gostaria de fazer este pedido:\n"+lines.join("\n")+"\nTotal: "+money(total);window.open("https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(msg),"_blank")}
+function checkout(){if(!cart.length){alert("Adicione ao menos um produto à sacola.");return}if(!WHATSAPP_NUMBER){alert("Esta é uma demonstração. Para testar o envio, configure o número de WhatsApp da loja no arquivo index.html.");return}let lines=cart.map(i=>i.qty+"x "+i.name+" (Tam.: "+i.size+"; Cor: "+i.color +" — "+money(i.price*i.qty));let total=cart.reduce((a,i)=>a+i.price*i.qty,0);let msg="Olá! Gostaria de fazer este pedido:\n"+lines.join("\n")+"\nTotal: "+money(total);window.open("https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(msg),"_blank")}
 applyCategoryPage();renderFilters();renderProducts();updateCart();
 </script>
 </body>

@@ -9,6 +9,75 @@
 :root{--ink:#171717;--muted:#777;--line:#e9e7e3;--paper:#fff;--soft:#f7f6f3;--accent:#a66b45}
 *{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--ink);background:var(--paper)}button,input,select{font:inherit}button{cursor:pointer}.announcement{background:#171717;color:#fff;text-align:center;padding:9px 12px;font-size:11px;letter-spacing:1.3px}.wrap{max-width:1180px;margin:auto;padding:0 22px}.top{display:flex;align-items:center;justify-content:space-between;padding:25px 0;border-bottom:1px solid var(--line);gap:16px}.brand{font-family:Georgia,serif;font-size:26px;letter-spacing:2px;font-weight:bold}.brand small{display:block;font:9px Arial;letter-spacing:4px;text-align:center;margin-top:4px}.top-actions{display:flex;gap:10px;align-items:center}.icon-btn{border:1px solid var(--line);background:white;padding:10px 13px;border-radius:30px}.nav{display:flex;justify-content:center;gap:28px;padding:17px 0;font-size:11px;letter-spacing:1.2px;text-transform:uppercase}.nav a{color:inherit;text-decoration:none}.hero{margin:18px auto 36px;min-height:330px;background:linear-gradient(90deg,rgba(0,0,0,.54),rgba(0,0,0,.03)),url('https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1800&q=85') center 38%/cover;display:flex;align-items:center;color:white;padding:40px 7%;border-radius:3px}.hero-copy{max-width:430px}.eyebrow{font-size:10px;letter-spacing:3px;text-transform:uppercase}.hero h1{font:clamp(34px,5vw,56px) Georgia,serif;line-height:1.03;margin:15px 0}.hero p{font-size:14px;line-height:1.7}.solid{border:0;background:var(--ink);color:white;padding:13px 20px;text-transform:uppercase;letter-spacing:1px;font-size:10px}.hero .solid{background:white;color:#171717;margin-top:10px}.breadcrumb{font-size:11px;color:var(--muted);margin:0 0 16px}.breadcrumb a{color:var(--ink);text-decoration:none}.section-head{display:flex;align-items:end;justify-content:space-between;margin:0 0 18px}.section-head h2{font:30px Georgia,serif;margin:0}.section-head p{font-size:12px;color:var(--muted);margin:7px 0 0}.filters{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}.filter{background:white;border:1px solid var(--line);padding:9px 15px;border-radius:30px;font-size:11px}.filter.active{background:var(--ink);color:white;border-color:var(--ink)}.search{width:100%;max-width:300px;border:1px solid var(--line);padding:11px 14px;border-radius:2px}.products{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 16px}.product{min-width:0}.photo{position:relative;background:var(--soft);aspect-ratio:3/4;overflow:hidden}.photo img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s}.product:hover .photo img{transform:scale(1.035)}.tag{position:absolute;top:10px;left:10px;background:white;padding:6px 8px;font-size:9px;letter-spacing:1px}.product h3{font-size:13px;font-weight:500;margin:12px 0 6px}.price{font-weight:bold;font-size:13px}.muted{font-size:11px;color:var(--muted);margin-top:5px}.add{width:100%;margin-top:10px;background:white;border:1px solid var(--ink);padding:10px;font-size:10px;text-transform:uppercase;letter-spacing:1px}.add:hover{background:var(--ink);color:white}.banner{margin:60px 0;background:var(--soft);padding:35px;text-align:center}.banner h2{font:30px Georgia,serif;margin:0 0 10px}.banner p{font-size:13px;color:var(--muted)}footer{background:#171717;color:white;margin-top:55px;padding:38px 20px;text-align:center}footer .brand{font-size:22px}footer p{font-size:11px;color:#bbb;line-height:1.7}.cart-fab{position:fixed;right:20px;bottom:20px;background:#171717;color:white;border:0;border-radius:30px;padding:15px 20px;box-shadow:0 5px 20px #0002;z-index:5}.overlay{position:fixed;inset:0;background:#0007;z-index:10;display:none}.overlay.open{display:block}.drawer{position:absolute;right:0;top:0;height:100%;width:min(430px,100%);background:white;padding:22px;overflow:auto}.drawer-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:15px}.drawer-head h2{font:25px Georgia,serif;margin:0}.close{border:0;background:none;font-size:25px}.cart-row{display:grid;grid-template-columns:76px 1fr auto;gap:12px;padding:16px 0;border-bottom:1px solid var(--line);font-size:12px}.cart-row img{width:76px;height:95px;object-fit:cover}.cart-row strong{display:block;margin:5px 0}.qty{display:flex;gap:10px;align-items:center;margin-top:9px}.qty button{border:1px solid var(--line);background:white;width:25px;height:25px}.remove{border:0;background:none;color:var(--muted);font-size:11px}.total{display:flex;justify-content:space-between;font-weight:bold;padding:20px 0}.checkout{width:100%}.empty{color:var(--muted);font-size:13px;padding:30px 0;text-align:center}.modal{position:fixed;inset:0;background:#0008;z-index:20;display:none;align-items:center;justify-content:center;padding:18px}.modal.open{display:flex}.modal{overscroll-behavior:contain;-webkit-overflow-scrolling:touch}.modal-card{overscroll-behavior:contain;-webkit-overflow-scrolling:touch;max-height:100dvh}.modal-card{background:white;width:min(420px,100%);padding:24px}.modal-card h2{font:25px Georgia,serif;margin:0 0 15px}.modal-card img{width:100%;height:190px;object-fit:cover}.modal-card label{display:block;font-size:11px;margin:14px 0 6px}.modal-card select{width:100%;padding:11px;border:1px solid var(--line);background:white}.modal-actions{display:flex;gap:8px;margin-top:18px}.modal-actions button{flex:1}.secondary{border:1px solid var(--line);background:white;padding:12px}.notice{text-align:center;color:var(--muted);font-size:10px;margin-top:14px}
 .modal{padding:0;overflow:auto}.modal-card{position:relative;width:min(1080px,100%);max-height:100vh;overflow:auto;padding:30px;border-radius:0}.product-detail{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(300px,.85fr);gap:34px;align-items:start}.detail-gallery{min-width:0}.detail-main-photo{position:relative;background:var(--soft);aspect-ratio:4/5;max-height:72vh;overflow:hidden}.detail-main-photo img{width:100%;height:100%;object-fit:contain;display:block}.gallery-nav{position:absolute;top:50%;transform:translateY(-50%);border:0;background:#ffffffdf;width:38px;height:38px;border-radius:50%;font-size:22px}.gallery-prev{left:12px}.gallery-next{right:12px}.gallery-thumbs{display:flex;gap:9px;overflow-x:auto;padding:12px 2px}.gallery-thumb{flex:0 0 66px;width:66px;height:82px;padding:0;border:1px solid var(--line);background:white}.gallery-thumb.active{border:2px solid var(--ink)}.gallery-thumb img{width:100%;height:100%;object-fit:cover}.detail-info{padding:8px 4px}.detail-info h2{font:32px Georgia,serif;margin:8px 0 12px}.detail-price{font-size:21px;font-weight:bold}.detail-description{font-size:12px;color:var(--muted);line-height:1.6;margin:12px 0 22px}.detail-label{display:block;font-size:11px;font-weight:bold;letter-spacing:.6px;margin:20px 0 10px}.size-options{display:flex;flex-wrap:wrap;gap:8px}.size-option{min-width:44px;padding:11px 13px;border:1px solid var(--line);background:white;font-size:12px}.size-option.selected{border:2px solid var(--ink);padding:10px 12px}.color-options{display:flex;flex-wrap:wrap;gap:12px}.color-option{display:flex;align-items:center;gap:7px;border:1px solid var(--line);background:white;border-radius:24px;padding:6px 11px 6px 6px;font-size:11px}.color-option.selected{border:2px solid var(--ink);padding:5px 10px 5px 5px}.color-dot{width:23px;height:23px;border-radius:50%;border:1px solid #0002;display:inline-block}.detail-add{width:100%;margin-top:26px;padding:16px}.detail-close{position:sticky;top:0;margin-left:auto;display:block;z-index:2;background:white;border:1px solid var(--line);border-radius:50%;width:38px;height:38px;font-size:24px}.detail-video{width:100%;max-height:420px;background:#000;margin-top:10px}.detail-hint{font-size:10px;color:var(--muted);margin-top:10px}@media(max-width:700px){.modal-card{padding:12px 16px 24px}.product-detail{grid-template-columns:1fr;gap:12px}.detail-main-photo{max-height:none;aspect-ratio:4/4.7}.detail-info h2{font-size:27px}.detail-info{padding:4px 2px}.detail-close{top:0}.detail-add{position:sticky;bottom:8px;box-shadow:0 3px 14px #0002}}@media(max-width:800px){.products{grid-template-columns:repeat(2,minmax(0,1fr));gap:23px 12px}.hero{min-height:300px;margin-top:10px}.nav{gap:15px;overflow:auto;justify-content:flex-start;white-space:nowrap}.top{padding:18px 0}.brand{font-size:21px}.section-head{align-items:start;flex-direction:column;gap:12px}.search{max-width:none}}
+
+/* Refinamento visual Nexo Digital */
+:root{--ink:#171717;--muted:#777;--line:#e8e4df;--paper:#fff;--soft:#f5f3f0;--accent:#a66b45}
+html{scroll-behavior:smooth}
+body{ -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility}
+.announcement{padding:11px 14px;letter-spacing:1.8px;font-size:10px}
+.wrap{max-width:1240px}
+.top{padding:28px 0}
+.brand{letter-spacing:2.5px}
+.nav{gap:30px;padding:19px 0;font-size:10px;letter-spacing:1.5px}
+.nav a{position:relative;padding:4px 0}
+.nav a:after{content:"";position:absolute;left:0;bottom:-5px;width:0;height:1px;background:var(--accent);transition:width .25s}
+.nav a:hover:after{width:100%}
+.hero{min-height:390px;margin:22px auto 48px;border-radius:2px;background-position:center 38%;box-shadow:0 16px 40px #17171712}
+.hero-copy{max-width:470px}
+.hero h1{letter-spacing:-1.2px}
+.hero p{font-size:15px;max-width:420px}
+.solid,.add,.filter,.icon-btn{transition:background .22s,color .22s,border-color .22s,transform .22s,box-shadow .22s}
+.hero .solid{padding:15px 24px;letter-spacing:1.5px}
+.hero .solid:hover{background:var(--accent);color:#fff;transform:translateY(-2px)}
+.section-head h2{font-size:34px;letter-spacing:-.5px}
+.section-head p{font-size:13px}
+.search{border-radius:0;min-height:44px}
+.search:focus{outline:1px solid var(--accent);border-color:var(--accent)}
+.filters{gap:9px;margin:22px 0 25px}
+.filter{padding:10px 17px;font-size:11px}
+.filter:hover{border-color:var(--ink);transform:translateY(-1px)}
+.products{gap:34px 18px}
+.product{transition:transform .25s}
+.product:hover{transform:translateY(-3px)}
+.photo{background:linear-gradient(135deg,#f5f3f0,#ebe7e1);aspect-ratio:3/4}
+.photo img{transition:transform .55s cubic-bezier(.2,.7,.2,1)}
+.product:hover .photo img{transform:scale(1.045)}
+.product h3{font-size:14px;letter-spacing:.1px;margin:14px 0 7px}
+.price{font-size:14px}
+.muted{font-size:12px}
+.add{padding:12px 10px;font-size:10px;letter-spacing:1.3px}
+.add:hover{box-shadow:0 7px 18px #17171712;transform:translateY(-1px)}
+.banner{margin:72px 0;padding:48px 28px;background:linear-gradient(135deg,#f7f5f1,#efebe5)}
+.banner h2{font-size:34px}
+footer{padding:48px 20px}
+.cart-fab{right:14px;bottom:14px;padding:12px 17px;font-size:12px;letter-spacing:.2px;box-shadow:0 8px 28px #0003}
+.drawer{box-shadow:-12px 0 35px #0002}
+.checkout{padding:16px}
+@media(max-width:800px){
+ .wrap{padding-left:20px;padding-right:20px}
+ .top{padding:20px 0}
+ .nav{gap:21px;padding:16px 0}
+ .hero{min-height:340px;margin:12px auto 38px;padding:30px 7%;background-position:56% center}
+ .hero h1{font-size:clamp(35px,9vw,48px)}
+ .products{gap:25px 12px}
+ .section-head h2{font-size:30px}
+ .banner{margin:48px 0;padding:35px 20px}
+ .banner h2{font-size:29px}
+}
+@media(max-width:420px){
+ .wrap{padding-left:16px;padding-right:16px}
+ .brand{font-size:19px}
+ .brand small{font-size:8px;letter-spacing:3px}
+ .top-actions{gap:6px}
+ .icon-btn{padding:9px 11px;font-size:12px}
+ .hero{min-height:320px;padding:26px 6%}
+ .hero p{font-size:13px}
+ .products{gap:22px 10px}
+ .product h3{font-size:12px}
+ .add{font-size:9px;letter-spacing:.8px}
+ .cart-fab{right:10px;bottom:10px;padding:11px 14px;font-size:11px}
+}
+
 </style>
 </head>
 <body>
@@ -31,7 +100,7 @@
 <article class="product"><div class="photo"><img src="https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&w=700&q=85" alt="Óculos Clássico"></div><h3>Óculos Clássico</h3><div class="price">R$ 59,90</div><div class="muted">Acessórios</div></article>
 <article class="product"><div class="photo"><img src="https://images.unsplash.com/photo-1541099649105-f69ad21f3246?auto=format&fit=crop&w=700&q=85" alt="Calça Reta"></div><h3>Calça Reta</h3><div class="price">R$ 139,90</div><div class="muted">Feminino</div></article>
 <article class="product"><div class="photo"><img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=700&q=85" alt="Camiseta Básica"></div><h3>Camiseta Básica</h3><div class="price">R$ 69,90</div><div class="muted">Masculino</div></article>
-<article class="product"><div class="photo"><img src="https://images.unsplash.com/photo-1590871958633-3f3f6b1f6b4b?auto=format&fit=crop&w=700&q=85" alt="Bolsa Compacta"></div><h3>Bolsa Compacta</h3><div class="price">R$ 99,90</div><div class="muted">Acessórios</div></article>
+<article class="product"><div class="photo"><img src="https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=700&q=85" alt="Bolsa Compacta"></div><h3>Bolsa Compacta</h3><div class="price">R$ 99,90</div><div class="muted">Acessórios</div></article>
 </div>
  </section>
  <section class="banner"><h2>Seu estilo começa nos detalhes.</h2><p>Escolha seus favoritos e envie seu pedido de forma simples pelo WhatsApp.</p></section>
@@ -50,9 +119,9 @@ const productsData=[
 {id:5,name:"Óculos Clássico",category:"Acessórios",price:59.90,image:"https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&w=700&q=85",sizes:["Único"],colors:["Preto","Tartaruga"]},
 {id:6,name:"Calça Reta",category:"Feminino",price:139.90,image:"https://images.unsplash.com/photo-1541099649105-f69ad21f3246?auto=format&fit=crop&w=700&q=85",sizes:["36","38","40","42","44"],colors:["Jeans","Preto"]},
 {id:7,name:"Camiseta Básica",category:"Masculino",price:69.90,image:"https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=700&q=85",sizes:["P","M","G","GG"],colors:["Branco","Preto","Verde"]},
-{id:8,name:"Bolsa Compacta",category:"Acessórios",gender:"Feminino",price:99.90,image:"https://images.unsplash.com/photo-1590871958633-3f3f6b1f6b4b?auto=format&fit=crop&w=700&q=85",sizes:["Único"],colors:["Bege","Preto"]},
+{id:8,name:"Bolsa Compacta",category:"Acessórios",gender:"Feminino",price:99.90,image:"https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=700&q=85",sizes:["Único"],colors:["Bege","Preto"]},
 {id:9,name:"Vestido Casual",category:"Feminino",price:149.90,image:"https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=700&q=85",sizes:["P","M","G"],colors:["Preto","Floral"],tag:"Novidade"},
-{id:10,name:"Blusa Elegance",category:"Feminino",price:79.90,image:"https://images.unsplash.com/photo-1560859251-d563a49c4c6b?auto=format&fit=crop&w=700&q=85",sizes:["P","M","G","GG"],colors:["Branco","Rosa","Preto"]},
+{id:10,name:"Blusa Elegance",category:"Feminino",price:79.90,image:"https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=700&q=85",sizes:["P","M","G","GG"],colors:["Branco","Rosa","Preto"]},
 {id:11,name:"Camisa Urban",category:"Masculino",price:109.90,image:"https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=700&q=85",sizes:["P","M","G","GG"],colors:["Branco","Azul","Preto"],tag:"Novidade"},
 {id:12,name:"Calça Chino",category:"Masculino",price:149.90,image:"https://images.unsplash.com/photo-1473966968600-fa801b869a1a?auto=format&fit=crop&w=700&q=85",sizes:["38","40","42","44"],colors:["Bege","Preto","Azul"]},
 {id:13,name:"Relógio Minimal",category:"Acessórios",price:129.90,image:"https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=700&q=85",sizes:["Único"],colors:["Prata","Preto"],tag:"Novidade"},
@@ -62,7 +131,7 @@ const productsData=[
 {id:18,name:"Saia Midi",category:"Feminino",price:99.90,image:"https://images.unsplash.com/photo-1583496661160-fb5886a0aaaa?auto=format&fit=crop&w=700&q=85",sizes:["P","M","G"],colors:["Preto","Bege"]},
 {id:19,name:"Cardigan Leve",category:"Feminino",price:119.90,image:"https://images.unsplash.com/photo-1434389677669-e08b4cac3105?auto=format&fit=crop&w=700&q=85",sizes:["P","M","G"],colors:["Creme","Marrom"]},
 {id:20,name:"Bolsa Transversal",category:"Acessórios",gender:"Feminino",price:109.90,image:"https://images.unsplash.com/photo-1591561954557-26941169b49e?auto=format&fit=crop&w=700&q=85",sizes:["Único"],colors:["Caramelo","Preto"]},
-{id:21,name:"Polo Casual",category:"Masculino",price:89.90,image:"https://images.unsplash.com/photo-1625910513413-5fc45e7d7e4d?auto=format&fit=crop&w=700&q=85",sizes:["P","M","G","GG"],colors:["Branco","Azul","Preto"]},
+{id:21,name:"Polo Casual",category:"Masculino",price:89.90,image:"https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=700&q=85",sizes:["P","M","G","GG"],colors:["Branco","Azul","Preto"]},
 {id:22,name:"Moletom Urban",category:"Masculino",price:139.90,image:"https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=700&q=85",sizes:["P","M","G","GG"],colors:["Cinza","Preto"]},
 {id:23,name:"Bermuda Cargo",category:"Masculino",price:99.90,image:"https://images.unsplash.com/photo-1591195853828-11db59a44f6b?auto=format&fit=crop&w=700&q=85",sizes:["38","40","42","44"],colors:["Bege","Preto","Verde"]},
 {id:24,name:"Calça Jeans Masculina",category:"Masculino",price:159.90,image:"https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&fit=crop&w=700&q=85",sizes:["38","40","42","44"],colors:["Azul","Preto"]},

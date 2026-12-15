@@ -78,6 +78,17 @@ footer{padding:48px 20px}
  .cart-fab{right:10px;bottom:10px;padding:11px 14px;font-size:11px}
 }
 
+
+/* Segunda seção de vídeo: campanha do moletom */
+.second-video-section{margin:0 0 58px;padding:0}
+.second-video-copy{text-align:center;max-width:720px;margin:0 auto 22px}
+.second-video-copy .eyebrow{color:var(--accent);margin-bottom:10px}
+.second-video-copy h2{font:clamp(28px,4vw,38px) Georgia,serif;margin:0 0 10px}
+.second-video-copy p{font-size:13px;line-height:1.7;color:var(--muted);margin:0}
+.second-video-frame{width:100%;max-width:1040px;margin:0 auto;background:#111;overflow:hidden}
+.second-video-frame video{display:block;width:100%;height:auto;max-height:620px;object-fit:contain}
+@media(max-width:700px){.second-video-section{margin-bottom:42px}.second-video-copy{padding:0 8px}.second-video-frame video{max-height:480px}}
+
 </style>
 </head>
 <body>
@@ -88,6 +99,19 @@ footer{padding:48px 20px}
 </header>
 <main class="wrap" id="inicio">
  <section class="hero"><video class="hero-video" autoplay muted loop playsinline preload="auto" disablepictureinpicture aria-hidden="true"><source src="estilo-urbano-video-1080p.mp4" type="video/mp4"></video><div class="hero-copy"><div class="eyebrow">Sua identidade, seu estilo</div><h1>Vista o que<br>faz sentido.</h1><p>Descubra peças versáteis e detalhes que transformam o visual. Encontre sua próxima escolha na Estilo Urbano.</p><a href="#colecao"><button class="solid">Explorar coleção</button></a></div></section>
+ <section class="second-video-section" id="video-moletom">
+  <div class="second-video-copy">
+   <div class="eyebrow">Detalhes que fazem a diferença</div>
+   <h2>Estilo que se destaca.</h2>
+   <p>Descubra os detalhes, o acabamento e o estilo de peças que combinam com você.</p>
+  </div>
+  <div class="second-video-frame">
+   <video controls playsinline preload="metadata" poster="">
+    <source src="propaganda_moletom.mp4" type="video/mp4">
+    Seu navegador não suporta vídeo.
+   </video>
+  </div>
+ </section>
  <section id="colecao">
   <div class="breadcrumb" id="breadcrumb"><a href="/">Início</a> / Escolhas da temporada</div>
   <div class="section-head"><div><h2>Escolhas da temporada</h2><p>Uma seleção especial para renovar seu estilo.</p></div><input id="busca" class="search" placeholder="Buscar produto..." oninput="renderProducts()"></div>
@@ -151,7 +175,7 @@ let cart=loadCart(),selectedProduct=null;
 const money=n=>n.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
 function goCategory(c){window.location.href=c==="Todos"?"/":"?categoria="+encodeURIComponent(c);return false}
 function renderFilters(){let cats=["Todos","Novidades","Feminino","Masculino","Calçados","Acessórios"];document.getElementById("filters").innerHTML=cats.map(c=>'<button class="filter '+(category===c?'active':'')+'" onclick="goCategory(\''+c+'\')">'+c+'</button>').join("")}
-function applyCategoryPage(){const home=category==="Todos";document.querySelector(".hero").style.display=home?"flex":"none";document.querySelector(".banner").style.display=home?"block":"none";const heading=document.querySelector(".section-head h2"),description=document.querySelector(".section-head p"),breadcrumb=document.getElementById("breadcrumb");const labels={"Todos":["Escolhas da temporada","Uma seleção especial para renovar seu estilo."],"Novidades":["Novidades","Confira as peças que acabaram de chegar."],"Feminino":["Moda feminina","Blusas, vestidos, calças, moletons, bolsas e muito mais."],"Masculino":["Moda masculina","Camisas, camisetas, calças, moletons, jaquetas e muito mais."],"Calçados":["Calçados","Tênis, sandálias e botas para todos os estilos."],"Acessórios":["Acessórios","Bolsas, relógios, óculos, colares e detalhes especiais."]};heading.textContent=labels[category][0];description.textContent=labels[category][1];breadcrumb.innerHTML='<a href="/">Início</a> / '+labels[category][0];document.title=home?"Estilo Urbano | Moda & Acessórios":"Estilo Urbano | "+labels[category][0]}
+function applyCategoryPage(){const home=category==="Todos";document.querySelector(".hero").style.display=home?"flex":"none";document.querySelector(".second-video-section").style.display=home?"block":"none";document.querySelector(".banner").style.display=home?"block":"none";const heading=document.querySelector(".section-head h2"),description=document.querySelector(".section-head p"),breadcrumb=document.getElementById("breadcrumb");const labels={"Todos":["Escolhas da temporada","Uma seleção especial para renovar seu estilo."],"Novidades":["Novidades","Confira as peças que acabaram de chegar."],"Feminino":["Moda feminina","Blusas, vestidos, calças, moletons, bolsas e muito mais."],"Masculino":["Moda masculina","Camisas, camisetas, calças, moletons, jaquetas e muito mais."],"Calçados":["Calçados","Tênis, sandálias e botas para todos os estilos."],"Acessórios":["Acessórios","Bolsas, relógios, óculos, colares e detalhes especiais."]};heading.textContent=labels[category][0];description.textContent=labels[category][1];breadcrumb.innerHTML='<a href="/">Início</a> / '+labels[category][0];document.title=home?"Estilo Urbano | Moda & Acessórios":"Estilo Urbano | "+labels[category][0]}
 function renderProducts(){let q=(document.getElementById("busca")?.value||"").toLowerCase();let list=productsData.filter(p=>(category==="Todos"||(category==="Novidades"?p.tag==="Novidade":category==="Feminino"?(p.category==="Feminino"||p.gender==="Feminino"):p.category===category))&&(p.name.toLowerCase().includes(q)||p.category.toLowerCase().includes(q)));document.getElementById("products").innerHTML=list.map(p=>'<article class="product"><div class="photo"><img loading="lazy" src="'+p.image+'" alt="'+p.name+'">'+(p.tag?'<span class="tag">'+p.tag+'</span>':'')+'</div><h3>'+p.name+'</h3><div class="price">'+money(p.price)+'</div><div class="muted">'+p.category+'</div><button class="add" onclick="chooseProduct('+p.id+')">Escolher opções</button></article>').join("")||'<p>Nenhum produto encontrado.</p>'}
 let selectedImageIndex=0,selectedSize=null,selectedColor=null;
 function colorHex(color){const map={"Branco":"#ffffff","Preto":"#171717","Bege":"#d8c3a5","Caramelo":"#a66b45","Vermelho":"#c83232","Marrom":"#795548","Tartaruga":"#8b6546","Jeans":"#526b8a","Verde":"#47734d","Rosa":"#e7a6b5","Azul":"#416a9c","Prata":"#c5c9ce","Dourado":"#c7a34b","Floral":"#d6a6b8","Cinza":"#929292","Creme":"#e8dfce"};return map[color]||"#b8b8b8"}

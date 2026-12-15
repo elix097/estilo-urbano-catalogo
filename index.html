@@ -79,15 +79,17 @@ footer{padding:48px 20px}
 }
 
 
-/* Segunda seção de vídeo: campanha do moletom */
-.second-video-section{margin:0 0 58px;padding:0}
-.second-video-copy{text-align:center;max-width:720px;margin:0 auto 22px}
-.second-video-copy .eyebrow{color:var(--accent);margin-bottom:10px}
-.second-video-copy h2{font:clamp(28px,4vw,38px) Georgia,serif;margin:0 0 10px}
-.second-video-copy p{font-size:13px;line-height:1.7;color:var(--muted);margin:0}
-.second-video-frame{width:100%;max-width:1040px;margin:0 auto;background:#111;overflow:hidden}
-.second-video-frame video{display:block;width:100%;height:auto;max-height:620px;object-fit:contain}
-@media(max-width:700px){.second-video-section{margin-bottom:42px}.second-video-copy{padding:0 8px}.second-video-frame video{max-height:480px}}
+/* Segunda seção em formato de banner cinematográfico */
+.second-video-section{position:relative;isolation:isolate;overflow:hidden;left:50%;transform:translateX(-50%);width:100vw;max-width:100vw;height:clamp(420px,48vw,620px);margin:0 0 58px;padding:40px max(7%,calc((100vw - 1120px)/2));display:flex;align-items:center;color:#fff;background:#171717}
+.second-video-frame{position:absolute;inset:0;width:100%;height:100%;z-index:0;overflow:hidden;background:#171717}
+.second-video-frame video{display:block;width:100%;height:100%;object-fit:cover;object-position:center center}
+.second-video-section:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.68),rgba(0,0,0,.32) 58%,rgba(0,0,0,.12));z-index:1;pointer-events:none}
+.second-video-copy{position:relative;z-index:2;max-width:490px;text-align:left;margin:0}
+.second-video-copy .eyebrow{color:#fff;margin-bottom:14px}
+.second-video-copy h2{font:clamp(36px,5vw,56px) Georgia,serif;line-height:1.04;letter-spacing:-1px;margin:0 0 15px}
+.second-video-copy p{font-size:15px;line-height:1.7;color:#fff;margin:0;max-width:440px}
+@media(max-width:800px){.second-video-section{height:420px;margin-bottom:42px;padding:30px 6%}.second-video-copy{max-width:420px}.second-video-copy h2{font-size:clamp(35px,9vw,48px)}.second-video-copy p{font-size:14px}}
+@media(max-width:420px){.second-video-section{height:400px;padding:26px 6%}.second-video-copy p{font-size:13px}}
 
 </style>
 </head>
@@ -100,16 +102,15 @@ footer{padding:48px 20px}
 <main class="wrap" id="inicio">
  <section class="hero"><video class="hero-video" autoplay muted loop playsinline preload="auto" disablepictureinpicture aria-hidden="true"><source src="estilo-urbano-video-1080p.mp4" type="video/mp4"></video><div class="hero-copy"><div class="eyebrow">Sua identidade, seu estilo</div><h1>Vista o que<br>faz sentido.</h1><p>Descubra peças versáteis e detalhes que transformam o visual. Encontre sua próxima escolha na Estilo Urbano.</p><a href="#colecao"><button class="solid">Explorar coleção</button></a></div></section>
  <section class="second-video-section" id="video-moletom">
+  <div class="second-video-frame">
+   <video autoplay muted loop playsinline preload="auto" disablepictureinpicture aria-hidden="true">
+    <source src="propaganda_moletom.mp4" type="video/mp4">
+   </video>
+  </div>
   <div class="second-video-copy">
    <div class="eyebrow">Detalhes que fazem a diferença</div>
    <h2>Estilo que se destaca.</h2>
    <p>Descubra os detalhes, o acabamento e o estilo de peças que combinam com você.</p>
-  </div>
-  <div class="second-video-frame">
-   <video controls playsinline preload="metadata" poster="">
-    <source src="propaganda_moletom.mp4" type="video/mp4">
-    Seu navegador não suporta vídeo.
-   </video>
   </div>
  </section>
  <section id="colecao">

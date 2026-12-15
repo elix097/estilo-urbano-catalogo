@@ -86,12 +86,13 @@ footer{padding:48px 20px}
 .hoodie-editorial p{font-size:13px;line-height:1.7;color:var(--muted);max-width:610px;margin:0 auto}
 @media(max-width:800px){.hoodie-editorial{padding:25px 20px 28px}.hoodie-editorial h2{font-size:clamp(24px,6vw,30px)}.hoodie-editorial p{font-size:12px}}
 
+ .merchant-access{display:inline-flex;align-items:center;justify-content:center;min-width:40px;text-decoration:none;color:var(--ink);font-size:19px;line-height:1}
 </style>
 </head>
 <body>
 <div class="announcement">NOVIDADES DA ESTAÇÃO • PEÇAS SELECIONADAS COM ESTILO</div>
 <header class="wrap">
- <div class="top"><div class="brand">ESTILO URBANO<small>MODA & ACESSÓRIOS</small></div><div class="top-actions"><button class="icon-btn" onclick="document.getElementById('busca').focus()">⌕ Buscar</button><button class="icon-btn" onclick="openCart()">♡ <span id="headCount">0</span></button></div></div>
+ <div class="top"><div class="brand">ESTILO URBANO<small>MODA & ACESSÓRIOS</small></div><div class="top-actions"><a class="icon-btn merchant-access" href="/acesso.html" aria-label="Área do lojista" title="Área do lojista">♙</a><button class="icon-btn" onclick="document.getElementById('busca').focus()">⌕ Buscar</button><button class="icon-btn" onclick="openCart()">♡ <span id="headCount">0</span></button></div></div>
  <nav class="nav"><a href="/">Início</a><a href="?categoria=Novidades" onclick="return goCategory('Novidades')">Novidades</a><a href="?categoria=Feminino" onclick="return goCategory('Feminino')">Feminino</a><a href="?categoria=Masculino" onclick="return goCategory('Masculino')">Masculino</a><a href="?categoria=Calçados" onclick="return goCategory('Calçados')">Calçados</a><a href="?categoria=Acessórios" onclick="return goCategory('Acessórios')">Acessórios</a></nav>
 </header>
 <main class="wrap" id="inicio">

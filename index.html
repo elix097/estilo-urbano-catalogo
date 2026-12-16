@@ -158,7 +158,7 @@ let productsData=[
 const validCategories=["Todos","Novidades","Feminino","Masculino","Calçados","Acessórios"];
 let category=new URLSearchParams(window.location.search).get("categoria")||"Todos";
 if(!validCategories.includes(category))category="Todos";
-const CART_STORAGE_KEY="nexo-cart-v1:"+window.location.hostname+window.location.pathname;
+let CART_STORAGE_KEY="nexo-cart-v1:"+window.location.hostname+window.location.pathname;
 function loadCart(){try{const saved=JSON.parse(localStorage.getItem(CART_STORAGE_KEY)||"[]");if(!Array.isArray(saved))return [];return saved.filter(i=>i&&Number.isInteger(Number(i.id))&&Number.isFinite(Number(i.price))&&Number.isInteger(Number(i.qty))&&Number(i.qty)>0&&typeof i.name==="string").map(i=>({...i,id:Number(i.id),price:Number(i.price),qty:Number(i.qty)}))}catch(error){return []}}
 function saveCart(){try{localStorage.setItem(CART_STORAGE_KEY,JSON.stringify(cart))}catch(error){console.warn("Não foi possível salvar a sacola neste navegador.",error)}}
 let cart=loadCart(),selectedProduct=null;
@@ -194,7 +194,7 @@ async function initializeCatalog(){
    const client=window.supabase.createClient('https://navyrxqmxtvkbaycjsgx.supabase.co','sb_publishable_8RIYv81j40lf1t2tyfrhCQ_hmt7rd0N');
    const {data:store,error:storeError}=await client.from('stores').select('id,name,slug,whatsapp,status,description').eq('slug',slug).eq('status','approved').maybeSingle();
    if(storeError)throw storeError;if(!store)throw new Error('Esta loja não está disponível.');
-   activeStore=store;WHATSAPP_NUMBER=String(store.whatsapp||'').replace(/\\D/g,'');
+   activeStore=store;CART_STORAGE_KEY='nexo-cart-v1:'+window.location.hostname+window.location.pathname+':'+store.id;cart=loadCart();WHATSAPP_NUMBER=String(store.whatsapp||'').replace(/\\D/g,'');
    const {data:rows,error}=await client.from('products').select('*').eq('store_id',store.id).eq('is_active',true).order('sort_order').order('created_at',{ascending:false});
    if(error)throw error;
    productsData=(rows||[]).map((p,n)=>{const colorMap=p.colors&&typeof p.colors==='object'&&!Array.isArray(p.colors)?p.colors:{};const imgs=p.images||[];return {id:n+1,name:p.name,description:p.description,category:p.category||'Novidades',price:Number(p.price),image:p.image_url||imgs[0]||'',gallery:imgs,colorImages:colorMap,colors:Object.keys(colorMap),sizes:p.sizes||['Único'],tag:p.category==='Novidades'?'Novidade':p.category==='Promoções'?'Promoção':''};});

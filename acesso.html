@@ -98,7 +98,7 @@ login.addEventListener('submit',async e=>{
   if(store.status==='pending'){message('ok','Cadastro em análise', 'Sua loja, <b>'+store.name.replace(/[&<>"]/g,'')+'</b>, ainda aguarda aprovação da equipe Nexo Digital.');return}
   if(store.status==='rejected'){message('error','Cadastro não aprovado','Entre em contato com a equipe Nexo Digital para entender como prosseguir.');return}
   if(store.status==='suspended'){message('error','Acesso temporariamente suspenso','Entre em contato com a equipe Nexo Digital.');return}
-  message('ok','Loja aprovada!','Seu acesso foi reconhecido. O painel de gerenciamento será disponibilizado na próxima etapa do sistema.');
+  window.location.href='/painel.html';
  }catch(err){message('error','Não foi possível entrar',err.message||'Confira seus dados e tente novamente.')}
  finally{busy(btn,false,'Entrar na minha conta')}
 });

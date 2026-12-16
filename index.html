@@ -155,7 +155,7 @@ let productsData=[
 {id:28,name:"Tênis Esportivo",category:"Calçados",price:189.90,image:"https://images.unsplash.com/photo-1495555961986-6d4c1ecb7be3?auto=format&fit=crop&w=700&q=85",sizes:["35","36","37","38","39","40","41","42"],colors:["Branco","Preto"]},
 {id:29,name:"Bota Urbana",category:"Calçados",price:219.90,image:"https://images.unsplash.com/photo-1608256246200-53e635b5b65f?auto=format&fit=crop&w=700&q=85",sizes:["35","36","37","38","39","40"],colors:["Preto","Marrom"]}
 ];
-const validCategories=["Todos","Novidades","Feminino","Masculino","Calçados","Acessórios"];
+const validCategories=["Todos","Novidades","Feminino","Masculino","Calçados","Acessórios","Promoções"];
 let category=new URLSearchParams(window.location.search).get("categoria")||"Todos";
 if(!validCategories.includes(category))category="Todos";
 let CART_STORAGE_KEY="nexo-cart-v1:"+window.location.hostname+window.location.pathname;
@@ -164,8 +164,8 @@ function saveCart(){try{localStorage.setItem(CART_STORAGE_KEY,JSON.stringify(car
 let cart=loadCart(),selectedProduct=null;
 const money=n=>n.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
 function goCategory(c){const params=new URLSearchParams(window.location.search);if(c==="Todos")params.delete("categoria");else params.set("categoria",c);const query=params.toString();window.location.href=query?"/?"+query:"/";return false}
-function renderFilters(){let cats=["Todos","Novidades","Feminino","Masculino","Calçados","Acessórios"];document.getElementById("filters").innerHTML=cats.map(c=>'<button class="filter '+(category===c?'active':'')+'" onclick="goCategory(\''+c+'\')">'+c+'</button>').join("")}
-function applyCategoryPage(){const home=category==="Todos";document.querySelector(".hero").style.display=home?"flex":"none";if(document.querySelector(".second-video-section"))document.querySelector(".second-video-section").style.display=home?"block":"none";document.querySelector(".banner").style.display=home?"block":"none";const heading=document.querySelector(".section-head h2"),description=document.querySelector(".section-head p"),breadcrumb=document.getElementById("breadcrumb");const labels={"Todos":["Escolhas da temporada","Uma seleção especial para renovar seu estilo."],"Novidades":["Novidades","Confira as peças que acabaram de chegar."],"Feminino":["Moda feminina","Blusas, vestidos, calças, moletons, bolsas e muito mais."],"Masculino":["Moda masculina","Camisas, camisetas, calças, moletons, jaquetas e muito mais."],"Calçados":["Calçados","Tênis, sandálias e botas para todos os estilos."],"Acessórios":["Acessórios","Bolsas, relógios, óculos, colares e detalhes especiais."]};heading.textContent=labels[category][0];description.textContent=labels[category][1];breadcrumb.innerHTML='<a href="/">Início</a> / '+labels[category][0];document.title=home?"Estilo Urbano | Moda & Acessórios":"Estilo Urbano | "+labels[category][0]}
+function renderFilters(){let cats=["Todos","Novidades","Feminino","Masculino","Calçados","Acessórios","Promoções"];document.getElementById("filters").innerHTML=cats.map(c=>'<button class="filter '+(category===c?'active':'')+'" onclick="goCategory(\''+c+'\')">'+c+'</button>').join("")}
+function applyCategoryPage(){const home=category==="Todos";document.querySelector(".hero").style.display=home?"flex":"none";if(document.querySelector(".second-video-section"))document.querySelector(".second-video-section").style.display=home?"block":"none";document.querySelector(".banner").style.display=home?"block":"none";const heading=document.querySelector(".section-head h2"),description=document.querySelector(".section-head p"),breadcrumb=document.getElementById("breadcrumb");const labels={"Todos":["Escolhas da temporada","Uma seleção especial para renovar seu estilo."],"Novidades":["Novidades","Confira as peças que acabaram de chegar."],"Feminino":["Moda feminina","Blusas, vestidos, calças, moletons, bolsas e muito mais."],"Masculino":["Moda masculina","Camisas, camisetas, calças, moletons, jaquetas e muito mais."],"Calçados":["Calçados","Tênis, sandálias e botas para todos os estilos."],"Acessórios":["Acessórios","Bolsas, relógios, óculos, colares e detalhes especiais."],"Promoções":["Promoções","Confira os produtos com ofertas especiais."]};heading.textContent=labels[category][0];description.textContent=labels[category][1];breadcrumb.innerHTML='<a href="/">Início</a> / '+labels[category][0];document.title=home?"Estilo Urbano | Moda & Acessórios":"Estilo Urbano | "+labels[category][0]}
 function renderProducts(){let q=(document.getElementById("busca")?.value||"").toLowerCase();let list=productsData.filter(p=>(category==="Todos"||(category==="Novidades"?p.tag==="Novidade":category==="Feminino"?(p.category==="Feminino"||p.gender==="Feminino"):p.category===category))&&(p.name.toLowerCase().includes(q)||p.category.toLowerCase().includes(q)));document.getElementById("products").innerHTML=list.map(p=>'<article class="product"><div class="photo"><img loading="lazy" src="'+p.image+'" alt="'+p.name+'">'+(p.tag?'<span class="tag">'+p.tag+'</span>':'')+'</div><h3>'+p.name+'</h3><div class="price">'+money(p.price)+'</div><div class="muted">'+p.category+'</div><button class="add" onclick="chooseProduct('+p.id+')">Escolher opções</button></article>').join("")||'<p>Nenhum produto encontrado.</p>'}
 let selectedImageIndex=0,selectedSize=null,selectedColor=null;
 function colorHex(color){const map={"Branco":"#ffffff","Preto":"#171717","Bege":"#d8c3a5","Caramelo":"#a66b45","Vermelho":"#c83232","Marrom":"#795548","Tartaruga":"#8b6546","Jeans":"#526b8a","Verde":"#47734d","Rosa":"#e7a6b5","Azul":"#416a9c","Prata":"#c5c9ce","Dourado":"#c7a34b","Floral":"#d6a6b8","Cinza":"#929292","Creme":"#e8dfce"};return map[color]||"#b8b8b8"}
@@ -186,28 +186,25 @@ function openCart(){document.getElementById("cartOverlay").classList.add("open")
 function closeCart(){document.getElementById("cartOverlay").classList.remove("open")}
 function checkout(){if(!cart.length){alert("Adicione ao menos um produto à sacola.");return}if(!WHATSAPP_NUMBER){alert("O WhatsApp da loja ainda não foi configurado.");return}let lines=cart.map(i=>i.qty+"x "+i.name+" (Tam.: "+i.size+"; Cor: "+i.color+") — "+money(i.price*i.qty));let total=cart.reduce((a,i)=>a+i.price*i.qty,0);let msg=activeStore?"Olá! Gostaria de fazer um pedido:\\n\\n"+lines.join("\\n")+"\\nTotal: "+money(total):"Olá! Este é um PEDIDO DE TESTE do catálogo demonstrativo Estilo Urbano, criado pela Nexo Digital.\\n\\n"+lines.join("\\n")+"\\nTotal ilustrativo: "+money(total)+"\\n\\nEsta mensagem é apenas uma demonstração. Não é uma compra real.";window.open("https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(msg),"_blank")}
 let activeStore=null;
-function escapeCatalogText(value){return String(value||'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));}
 async function initializeCatalog(){
- const params=new URLSearchParams(window.location.search),slug=params.get('loja');
- if(slug){
-  try{
-   const client=window.supabase.createClient('https://navyrxqmxtvkbaycjsgx.supabase.co','sb_publishable_8RIYv81j40lf1t2tyfrhCQ_hmt7rd0N');
-   const {data:store,error:storeError}=await client.from('stores').select('id,name,slug,whatsapp,status,description').eq('slug',slug).eq('status','approved').maybeSingle();
-   if(storeError)throw storeError;if(!store)throw new Error('Esta loja não está disponível.');
-   activeStore=store;CART_STORAGE_KEY='nexo-cart-v1:'+window.location.hostname+window.location.pathname+':'+store.id;cart=loadCart();WHATSAPP_NUMBER=String(store.whatsapp||'').replace(/\\D/g,'');
-   const {data:rows,error}=await client.from('products').select('*').eq('store_id',store.id).eq('is_active',true).order('sort_order').order('created_at',{ascending:false});
-   if(error)throw error;
-   productsData=(rows||[]).map((p,n)=>{const colorMap=p.colors&&typeof p.colors==='object'&&!Array.isArray(p.colors)?p.colors:{};const imgs=p.images||[];return {id:n+1,name:p.name,description:p.description,category:p.category||'Novidades',price:Number(p.price),image:p.image_url||imgs[0]||'',gallery:imgs,colorImages:colorMap,colors:Object.keys(colorMap),sizes:p.sizes||['Único'],tag:p.category==='Novidades'?'Novidade':p.category==='Promoções'?'Promoção':''};});
-   document.querySelector('.top .brand').innerHTML=escapeCatalogText(store.name)+'<small>CATÁLOGO DIGITAL</small>';
-   document.querySelector('footer .brand').textContent=store.name;
-   document.querySelector('footer p').textContent='CATÁLOGO DIGITAL · Pedidos enviados diretamente para o WhatsApp da loja.';
-   document.querySelector('.hero h1').textContent='Conheça '+store.name+'.';
-   document.querySelector('.hero p').textContent=store.description||'Explore os produtos, escolha suas opções e envie seu pedido diretamente pelo WhatsApp.';
-   document.querySelector('.hoodie-editorial h2').textContent='Encontre seus favoritos.';
-   document.querySelector('.hoodie-editorial p').textContent='Escolha seus produtos, tamanhos e cores com praticidade.';
-   document.title=store.name+' | Catálogo digital';
-   document.querySelector('.announcement').textContent='CATÁLOGO OFICIAL · '+store.name.toUpperCase();
-  }catch(error){productsData=[];WHATSAPP_NUMBER='';document.querySelector('.section-head h2').textContent='Catálogo indisponível';document.querySelector('.section-head p').textContent=error.message||'Não foi possível carregar esta loja.';}
+ try{
+  const client=window.supabase.createClient('https://navyrxqmxtvkbaycjsgx.supabase.co','sb_publishable_8RIYv81j40lf1t2tyfrhCQ_hmt7rd0N');
+  const primaryStoreId='d0204bb6-8978-4b0a-a967-54d8a7c1cac1';
+  const {data:store,error:storeError}=await client.from('stores').select('id,status').eq('id',primaryStoreId).eq('status','approved').maybeSingle();
+  if(storeError)throw storeError;
+  if(!store)throw new Error('A conta principal do catálogo ainda não está aprovada.');
+  const {data:rows,error}=await client.from('products').select('*').eq('store_id',store.id).eq('is_active',true).order('sort_order').order('created_at',{ascending:false});
+  if(error)throw error;
+  const catalogProducts=(rows||[]).map(p=>{
+   const colorMap=p.colors&&typeof p.colors==='object'&&!Array.isArray(p.colors)?p.colors:{};
+   const imgs=Array.isArray(p.images)&&p.images.length?p.images:[p.image_url].filter(Boolean);
+   const category=p.category||'Novidades';
+   const id=1000000+parseInt(String(p.id).replace(/-/g,'').slice(0,7),16);
+   return {id,name:p.name,description:p.description||'',category,price:Number(p.price),image:p.image_url||imgs[0]||'',gallery:imgs,colorImages:colorMap,colors:Object.keys(colorMap).length?Object.keys(colorMap):['Único'],sizes:Array.isArray(p.sizes)&&p.sizes.length?p.sizes:['Único'],tag:category==='Novidades'?'Novidade':category==='Promoções'?'Promoção':''};
+  });
+  productsData=productsData.concat(catalogProducts);
+ }catch(error){
+  console.warn('Os produtos cadastrados no painel não puderam ser carregados. A vitrine demonstrativa foi mantida.',error);
  }
  applyCategoryPage();renderFilters();renderProducts();updateCart();
 }

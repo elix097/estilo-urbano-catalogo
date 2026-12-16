@@ -123,6 +123,7 @@ footer{padding:48px 20px}
 <button class="cart-fab" onclick="openCart()">Ver sacola (<span id="fabCount">0</span>)</button>
 <div class="overlay" id="cartOverlay" onclick="if(event.target===this)closeCart()"><aside class="drawer"><div class="drawer-head"><h2>Sua sacola</h2><button class="close" onclick="closeCart()">×</button></div><div id="cartItems"></div><div class="total"><span>Total</span><span id="cartTotal">R$ 0,00</span></div><button class="solid checkout" onclick="checkout()">Finalizar pedido pelo WhatsApp</button><p class="notice">Demonstração da Nexo Digital: ao finalizar, o pedido de teste será enviado para o WhatsApp da Nexo Digital. Nenhuma compra real será realizada.</p></aside></div>
 <div class="modal" id="productModal"><div class="modal-card"><button class="close" style="float:right" onclick="closeModal()">×</button><div id="modalContent"></div></div></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 let WHATSAPP_NUMBER = "5592991952777"; // Número de teste da demonstração.
 let productsData=[

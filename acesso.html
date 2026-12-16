@@ -67,6 +67,7 @@ $('tab-signup').addEventListener('click',()=>mode('signup'));$('tab-login').addE
 function busy(button,on,label){button.disabled=on;button.textContent=on?'Aguarde...':label}
 const authParams=new URLSearchParams(window.location.hash.slice(1));
 const queryParams=new URLSearchParams(window.location.search);
+if(queryParams.get('login')==='1'){mode('login');}
 if(queryParams.get('confirmed')==='1' || (authParams.get('type')==='signup' && authParams.has('access_token'))){
  mode('login');
  message('ok','E-mail confirmado com sucesso!','Sua conta foi confirmada. Agora aguarde a análise e aprovação da equipe Nexo Digital. Depois da aprovação, você poderá acessar sua área de lojista.');

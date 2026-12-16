@@ -65,12 +65,22 @@ function mode(which){
 }
 $('tab-signup').addEventListener('click',()=>mode('signup'));$('tab-login').addEventListener('click',()=>mode('login'));
 function busy(button,on,label){button.disabled=on;button.textContent=on?'Aguarde...':label}
+const authParams=new URLSearchParams(window.location.hash.slice(1));
+const queryParams=new URLSearchParams(window.location.search);
+if(queryParams.get('confirmed')==='1' || (authParams.get('type')==='signup' && authParams.has('access_token'))){
+ mode('login');
+ message('ok','E-mail confirmado com sucesso!','Sua conta foi confirmada. Agora aguarde a análise e aprovação da equipe Nexo Digital. Depois da aprovação, você poderá acessar sua área de lojista.');
+}
+if(authParams.has('error_code') || authParams.has('error')){
+ mode('login');
+ message('error','Não foi possível confirmar o e-mail',authParams.get('error_description')||'O link pode ter expirado ou já ter sido utilizado. Solicite um novo e-mail de confirmação.');
+}
 signup.addEventListener('submit',async e=>{
  e.preventDefault();const btn=$('signup-submit');busy(btn,true,'Enviar cadastro');
  try{
   const store=$('store').value.trim(),owner=$('owner').value.trim(),phone=$('phone').value.replace(/\D/g,'');
   if(phone.length<10||phone.length>13)throw new Error('Confira o WhatsApp. Informe DDD e número com código do país, se necessário.');
-  const {data,error}=await supabase.auth.signUp({email:$('email').value.trim(),password:$('password').value,options:{data:{store_name:store,owner_name:owner,whatsapp:phone}}});
+  const {data,error}=await supabase.auth.signUp({email:$('email').value.trim(),password:$('password').value,options:{emailRedirectTo:'https://estilo-urbano-catalogo.pages.dev/acesso.html?confirmed=1',data:{store_name:store,owner_name:owner,whatsapp:phone}}});
   if(error)throw error;
   message('ok','Cadastro recebido!',data.session?'Sua conta está em análise e aguarda aprovação da equipe Nexo Digital. Assim que for aprovada, você poderá acessar o painel administrativo.':'Confira seu e-mail para confirmar o endereço. Depois, sua loja ficará aguardando a aprovação da equipe Nexo Digital.');
   signup.reset();

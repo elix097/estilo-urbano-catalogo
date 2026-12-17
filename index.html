@@ -123,7 +123,6 @@ footer{padding:48px 20px}
 <button class="cart-fab" onclick="openCart()">Ver sacola (<span id="fabCount">0</span>)</button>
 <div class="overlay" id="cartOverlay" onclick="if(event.target===this)closeCart()"><aside class="drawer"><div class="drawer-head"><h2>Sua sacola</h2><button class="close" onclick="closeCart()">×</button></div><div id="cartItems"></div><div class="total"><span>Total</span><span id="cartTotal">R$ 0,00</span></div><button class="solid checkout" onclick="checkout()">Finalizar pedido pelo WhatsApp</button><p class="notice">Demonstração da Nexo Digital: ao finalizar, o pedido de teste será enviado para o WhatsApp da Nexo Digital. Nenhuma compra real será realizada.</p></aside></div>
 <div class="modal" id="productModal"><div class="modal-card"><button class="close" style="float:right" onclick="closeModal()">×</button><div id="modalContent"></div></div></div>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 let WHATSAPP_NUMBER = "5592991952777"; // Número de teste da demonstração.
 let productsData=[
@@ -189,13 +188,19 @@ function checkout(){if(!cart.length){alert("Adicione ao menos um produto à saco
 let activeStore=null;
 async function initializeCatalog(){
  try{
-  const client=window.supabase.createClient('https://navyrxqmxtvkbaycjsgx.supabase.co','sb_publishable_8RIYv81j40lf1t2tyfrhCQ_hmt7rd0N');
+  const supabaseUrl='https://navyrxqmxtvkbaycjsgx.supabase.co';
+  const publicKey='sb_publishable_8RIYv81j40lf1t2tyfrhCQ_hmt7rd0N';
+  const headers={apikey:publicKey,Authorization:'Bearer '+publicKey};
   const primaryStoreId='d0204bb6-8978-4b0a-a967-54d8a7c1cac1';
-  const {data:store,error:storeError}=await client.from('stores').select('id,status').eq('id',primaryStoreId).eq('status','approved').maybeSingle();
-  if(storeError)throw storeError;
-  if(!store)throw new Error('A conta principal do catálogo ainda não está aprovada.');
-  const {data:rows,error}=await client.from('products').select('*').eq('store_id',store.id).eq('is_active',true).order('sort_order').order('created_at',{ascending:false});
-  if(error)throw error;
+  const storeResponse=await fetch(supabaseUrl+'/rest/v1/stores?select=id,status&id=eq.'+primaryStoreId+'&status=eq.approved',{headers});
+  if(!storeResponse.ok)throw new Error('Falha ao consultar a loja: HTTP '+storeResponse.status);
+  const stores=await storeResponse.json();
+  const store=stores&&stores[0];
+  if(!store)throw new Error('A conta principal do catálogo ainda não está aprovada ou não está acessível.');
+  const productsUrl=supabaseUrl+'/rest/v1/products?select=*&store_id=eq.'+store.id+'&is_active=eq.true&order=sort_order.asc,created_at.desc';
+  const productsResponse=await fetch(productsUrl,{headers});
+  if(!productsResponse.ok)throw new Error('Falha ao carregar produtos: HTTP '+productsResponse.status);
+  const rows=await productsResponse.json();
   const catalogProducts=(rows||[]).map(p=>{
    const colorMap=p.colors&&typeof p.colors==='object'&&!Array.isArray(p.colors)?p.colors:{};
    const imgs=Array.isArray(p.images)&&p.images.length?p.images:[p.image_url].filter(Boolean);

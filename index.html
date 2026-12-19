@@ -87,6 +87,19 @@ footer{padding:48px 20px}
 @media(max-width:800px){.hoodie-editorial{padding:25px 20px 28px}.hoodie-editorial h2{font-size:clamp(24px,6vw,30px)}.hoodie-editorial p{font-size:12px}}
 
  .merchant-access{display:inline-flex;align-items:center;justify-content:center;min-width:40px;text-decoration:none;color:var(--ink);font-size:19px;line-height:1}
+
+/* Interações premium: CTA magnético e revelação ao rolar */
+.hero .solid{will-change:transform;transition:transform .18s ease-out,background .22s,color .22s}
+body.reveal-enabled [data-scroll-reveal],
+body.reveal-enabled [data-reveal-item]{opacity:0;transform:translate3d(0,24px,0);transition:opacity .65s ease,transform .65s cubic-bezier(.2,.7,.2,1)}
+body.reveal-enabled [data-scroll-reveal].is-revealed,
+body.reveal-enabled [data-reveal-item].is-revealed{opacity:1;transform:translate3d(0,0,0)}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ body.reveal-enabled [data-scroll-reveal],body.reveal-enabled [data-reveal-item]{opacity:1;transform:none;transition:none}
+ .hero .solid{transition:none}
+}
+
 </style>
 </head>
 <body>
@@ -96,13 +109,13 @@ footer{padding:48px 20px}
  <nav class="nav"><a href="/">Início</a><a href="?categoria=Novidades" onclick="return goCategory('Novidades')">Novidades</a><a href="?categoria=Feminino" onclick="return goCategory('Feminino')">Feminino</a><a href="?categoria=Masculino" onclick="return goCategory('Masculino')">Masculino</a><a href="?categoria=Calçados" onclick="return goCategory('Calçados')">Calçados</a><a href="?categoria=Acessórios" onclick="return goCategory('Acessórios')">Acessórios</a></nav>
 </header>
 <main class="wrap" id="inicio">
- <section class="hero"><video class="hero-video" autoplay muted loop playsinline preload="auto" disablepictureinpicture aria-hidden="true"><source src="estilo-urbano-video-1080p.mp4" type="video/mp4"></video><div class="hero-copy"><div class="eyebrow">Sua identidade, seu estilo</div><h1>Vista o que<br>faz sentido.</h1><p>Descubra peças versáteis e detalhes que transformam o visual. Encontre sua próxima escolha na Estilo Urbano.</p><a href="#colecao"><button class="solid">Explorar coleção</button></a></div></section>
- <section class="hoodie-editorial">
+ <section class="hero"><video class="hero-video" autoplay muted loop playsinline preload="auto" disablepictureinpicture aria-hidden="true"><source src="estilo-urbano-video-1080p.mp4" type="video/mp4"></video><div class="hero-copy"><div class="eyebrow">Sua identidade, seu estilo</div><h1>Vista o que<br>faz sentido.</h1><p>Descubra peças versáteis e detalhes que transformam o visual. Encontre sua próxima escolha na Estilo Urbano.</p><a href="#colecao"><button class="solid magnetic-cta" type="button">Explorar coleção</button></a></div></section>
+ <section class="hoodie-editorial" data-scroll-reveal>
   <div class="eyebrow">ESTILO URBANO</div>
   <h2>Seu estilo começa na escolha.</h2>
   <p>Explore nossa seleção de peças e encontre combinações que traduzem sua personalidade.</p>
  </section>
- <section id="colecao">
+ <section id="colecao" data-scroll-reveal>
   <div class="breadcrumb" id="breadcrumb"><a href="/">Início</a> / Escolhas da temporada</div>
   <div class="section-head"><div><h2>Escolhas da temporada</h2><p>Uma seleção especial para renovar seu estilo.</p></div><input id="busca" class="search" placeholder="Buscar produto..." oninput="renderProducts()"></div>
   <div class="filters" id="filters"></div>
@@ -117,7 +130,7 @@ footer{padding:48px 20px}
 <article class="product"><div class="photo"><img src="https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=700&q=85" alt="Bolsa Compacta"></div><h3>Bolsa Compacta</h3><div class="price">R$ 99,90</div><div class="muted">Acessórios</div></article>
 </div>
  </section>
- <section class="banner"><h2>Seu estilo começa nos detalhes.</h2><p>Escolha seus favoritos e envie seu pedido de forma simples pelo WhatsApp.</p></section>
+ <section class="banner" data-scroll-reveal><h2>Seu estilo começa nos detalhes.</h2><p>Escolha seus favoritos e envie seu pedido de forma simples pelo WhatsApp.</p></section>
 </main>
 <footer><div class="brand">ESTILO URBANO</div><p>MODA & ACESSÓRIOS<br>Catálogo demonstrativo criado pela Nexo Digital.<br>Imagens e produtos ilustrativos, sujeitos à substituição.</p></footer>
 <button class="cart-fab" onclick="openCart()">Ver sacola (<span id="fabCount">0</span>)</button>
@@ -166,7 +179,7 @@ const money=n=>n.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
 function goCategory(c){const params=new URLSearchParams(window.location.search);if(c==="Todos")params.delete("categoria");else params.set("categoria",c);const query=params.toString();window.location.href=query?"/?"+query:"/";return false}
 function renderFilters(){let cats=["Todos","Novidades","Feminino","Masculino","Calçados","Acessórios","Promoções"];document.getElementById("filters").innerHTML=cats.map(c=>'<button class="filter '+(category===c?'active':'')+'" onclick="goCategory(\''+c+'\')">'+c+'</button>').join("")}
 function applyCategoryPage(){const home=category==="Todos";document.querySelector(".hero").style.display=home?"flex":"none";if(document.querySelector(".second-video-section"))document.querySelector(".second-video-section").style.display=home?"block":"none";document.querySelector(".banner").style.display=home?"block":"none";const heading=document.querySelector(".section-head h2"),description=document.querySelector(".section-head p"),breadcrumb=document.getElementById("breadcrumb");const labels={"Todos":["Escolhas da temporada","Uma seleção especial para renovar seu estilo."],"Novidades":["Novidades","Confira as peças que acabaram de chegar."],"Feminino":["Moda feminina","Blusas, vestidos, calças, moletons, bolsas e muito mais."],"Masculino":["Moda masculina","Camisas, camisetas, calças, moletons, jaquetas e muito mais."],"Calçados":["Calçados","Tênis, sandálias e botas para todos os estilos."],"Acessórios":["Acessórios","Bolsas, relógios, óculos, colares e detalhes especiais."],"Promoções":["Promoções","Confira os produtos com ofertas especiais."]};heading.textContent=labels[category][0];description.textContent=labels[category][1];breadcrumb.innerHTML='<a href="/">Início</a> / '+labels[category][0];document.title=home?"Estilo Urbano | Moda & Acessórios":"Estilo Urbano | "+labels[category][0]}
-function renderProducts(){let q=(document.getElementById("busca")?.value||"").toLowerCase();let list=productsData.filter(p=>(category==="Todos"||(category==="Novidades"?p.tag==="Novidade":category==="Feminino"?(p.category==="Feminino"||p.gender==="Feminino"):p.category===category))&&(p.name.toLowerCase().includes(q)||p.category.toLowerCase().includes(q)));document.getElementById("products").innerHTML=list.map(p=>'<article class="product"><div class="photo"><img loading="lazy" src="'+p.image+'" alt="'+p.name+'">'+(p.tag?'<span class="tag">'+p.tag+'</span>':'')+'</div><h3>'+p.name+'</h3><div class="price">'+money(p.price)+'</div><div class="muted">'+p.category+'</div><button class="add" onclick="chooseProduct('+p.id+')">Escolher opções</button></article>').join("")||'<p>Nenhum produto encontrado.</p>'}
+function renderProducts(){let q=(document.getElementById("busca")?.value||"").toLowerCase();let list=productsData.filter(p=>(category==="Todos"||(category==="Novidades"?p.tag==="Novidade":category==="Feminino"?(p.category==="Feminino"||p.gender==="Feminino"):p.category===category))&&(p.name.toLowerCase().includes(q)||p.category.toLowerCase().includes(q)));document.getElementById("products").innerHTML=list.map(p=>'<article class="product" data-reveal-item><div class="photo"><img loading="lazy" src="'+p.image+'" alt="'+p.name+'">'+(p.tag?'<span class="tag">'+p.tag+'</span>':'')+'</div><h3>'+p.name+'</h3><div class="price">'+money(p.price)+'</div><div class="muted">'+p.category+'</div><button class="add" onclick="chooseProduct('+p.id+')">Escolher opções</button></article>').join("")||'<p>Nenhum produto encontrado.</p>';setupScrollReveal()}
 let selectedImageIndex=0,selectedSize=null,selectedColor=null;
 function colorHex(color){const key=String(color||"").trim().toLocaleLowerCase("pt-BR").normalize("NFD").replace(/[\\u0300-\\u036f]/g,"");const map={"branco":"#ffffff","preto":"#171717","bege":"#d8c3a5","caramelo":"#a66b45","vermelho":"#c83232","marrom":"#795548","tartaruga":"#8b6546","jeans":"#526b8a","verde":"#47734d","rosa":"#e7a6b5","azul":"#416a9c","prata":"#c5c9ce","dourado":"#c7a34b","floral":"#d6a6b8","cinza":"#929292","creme":"#e8dfce","amarelo":"#f2d34f","vinho":"#722f37","lilas":"#b59acb","roxo":"#704080","laranja":"#e58a32"};return map[key]||"#b8b8b8"}
 function getProductColorImage(product,color){return product.colorImages&&product.colorImages[color]?product.colorImages[color]:product.image}
@@ -185,6 +198,36 @@ function removeItem(i){cart.splice(i,1);updateCart()}
 function openCart(){document.getElementById("cartOverlay").classList.add("open")}
 function closeCart(){document.getElementById("cartOverlay").classList.remove("open")}
 function checkout(){if(!cart.length){alert("Adicione ao menos um produto à sacola.");return}if(!WHATSAPP_NUMBER){alert("O WhatsApp da loja ainda não foi configurado.");return}let lines=cart.map(i=>i.qty+"x "+i.name+" (Tam.: "+i.size+"; Cor: "+i.color+") — "+money(i.price*i.qty));let total=cart.reduce((a,i)=>a+i.price*i.qty,0);let msg=activeStore?"Olá! Gostaria de fazer um pedido:\\n\\n"+lines.join("\\n")+"\\nTotal: "+money(total):"Olá! Este é um PEDIDO DE TESTE do catálogo demonstrativo Estilo Urbano, criado pela Nexo Digital.\\n\\n"+lines.join("\\n")+"\\nTotal ilustrativo: "+money(total)+"\\n\\nEsta mensagem é apenas uma demonstração. Não é uma compra real.";window.open("https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(msg),"_blank")}
+
+let productRevealObserver=null;
+function setupScrollReveal(){
+ const reduceMotion=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ if(reduceMotion||!('IntersectionObserver' in window))return;
+ document.body.classList.add('reveal-enabled');
+ if(!productRevealObserver){
+  productRevealObserver=new IntersectionObserver(entries=>{
+   entries.forEach(entry=>{
+    if(entry.isIntersecting){entry.target.classList.add('is-revealed');productRevealObserver.unobserve(entry.target)}
+   });
+  },{threshold:.12,rootMargin:'0px 0px -35px 0px'});
+ }
+ document.querySelectorAll('[data-scroll-reveal]:not(.is-revealed),[data-reveal-item]:not(.is-revealed)').forEach(el=>productRevealObserver.observe(el));
+}
+function setupMagneticCTA(){
+ const button=document.querySelector('.magnetic-cta');
+ if(!button||button.dataset.magneticReady)return;
+ button.dataset.magneticReady='true';
+ const finePointer=window.matchMedia&&window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+ if(!finePointer)return;
+ button.addEventListener('pointermove',event=>{
+  const rect=button.getBoundingClientRect();
+  const x=event.clientX-(rect.left+rect.width/2);
+  const y=event.clientY-(rect.top+rect.height/2);
+  button.style.transform='translate3d('+(x*.16)+'px,'+(y*.16)+'px,0)';
+ });
+ button.addEventListener('pointerleave',()=>{button.style.transform=''});
+}
+
 let activeStore=null;
 async function initializeCatalog(){
  try{
@@ -214,6 +257,7 @@ async function initializeCatalog(){
  }
  applyCategoryPage();renderFilters();renderProducts();updateCart();
 }
+setupMagneticCTA();
 initializeCatalog();
 </script>
 </body>
